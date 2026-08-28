@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay G | Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#080b14;
+    color:#fff;
+    line-height:1.6;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(8,11,20,.75);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#00e5ff;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00e5ff;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    radial-gradient(circle at 20% 30%,#123b55 0,transparent 30%),
+    radial-gradient(circle at 80% 70%,#30205c 0,transparent 30%);
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,90px);
+    margin-bottom:10px;
+}
+
+.hero h1 span{
+    color:#00e5ff;
+}
+
+.hero h2{
+    color:#aaa;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    color:#bbb;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:13px 28px;
+    border-radius:30px;
+    background:#00e5ff;
+    color:#000;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #00e5ff;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.title span{
+    color:#00e5ff;
+}
+
+.about{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    color:#bbb;
+    font-size:18px;
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.card{
+    padding:30px;
+    text-align:center;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+    box-shadow:0 0 25px rgba(0,229,255,.15);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#00e5ff;
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.project{
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#111827,#0b0f1c);
+    border:1px solid #222;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+}
+
+.project h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.project p{
+    color:#aaa;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    color:#aaa;
+    margin:10px;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    border-top:1px solid #222;
+}
+
+@media(max-width:700px){
+    nav ul{
+        display:none;
+    }
+
+    section{
+        padding:80px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">AG.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>Hi, I'm <span>Akshay G</span></h1>
+        <h2>Software & App Development Student</h2>
+
+        <p>
+            I build modern websites, applications and cloud-based solutions
+            while continuously exploring new technologies.
+        </p>
+
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="title">About <span>Me</span></h2>
+
+    <div class="about">
+        <p>
+            I'm a Bachelor of Vocation student specializing in Software and
+            Application Development. I enjoy turning ideas into practical
+            digital solutions and learning how modern applications are
+            designed, developed and deployed.
+        </p>
+
+        <br>
+
+        <p>
+            My interests include Web Development, Python, Java, DevOps,
+            Cloud Technologies and Software Development.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="title">My <span>Skills</span></h2>
+
+    <div class="skills">
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Programming, automation and application development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Java</h3>
+            <p>Object-oriented programming and application development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JavaScript and responsive websites.</p>
+        </div>
+
+        <div class="card">
+            <h3>DevOps</h3>
+            <p>Cloud, deployment, automation and development workflows.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="title">Featured <span>Projects</span></h2>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>🌾 Agriculture Marketplace</h3>
+            <p>
+                A platform concept connecting manufacturers, hardware
+                shopkeepers and buyers for agricultural equipment.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>☁️ AWS Infrastructure</h3>
+            <p>
+                Learning and implementing AWS concepts including EC2
+                instances, target groups and load balancers.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>🌐 DevOps Workshop</h3>
+            <p>
+                A responsive static website designed to explain modern
+                DevOps concepts and workflows.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2 class="title">Let's <span>Connect</span></h2>
+
+    <p>Interested in collaborating or discussing a project?</p>
+
+    <a href="mailto:yourmail@example.com" class="btn">
+        Contact Me
+    </a>
+</section>
+
+<footer>
+    © 2026 Akshay G. All Rights Reserved.
+</footer>
+
+</body>
+</html>
