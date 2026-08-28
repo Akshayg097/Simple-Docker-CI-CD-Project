@@ -6,6 +6,156 @@
 <title>Akshay G | Portfolio</title>
 
 <style>
+
+/* Page animation */
+body {
+    animation: pageLoad 1s ease;
+}
+
+@keyframes pageLoad {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Hero animation */
+.hero h1 {
+    animation: slideUp 1s ease .2s both;
+}
+
+.hero h2 {
+    animation: slideUp 1s ease .4s both;
+}
+
+.hero p {
+    animation: slideUp 1s ease .6s both;
+}
+
+.hero .btn {
+    animation: slideUp 1s ease .8s both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating effect */
+.hero h1 span {
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Cards */
+.card,
+.project {
+    animation: cardAppear .8s ease both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glow buttons */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255,255,255,.4);
+    transform: skewX(-25deg);
+    transition: .6s;
+}
+
+.btn:hover::before {
+    left: 130%;
+}
+
+/* Navbar */
+nav {
+    animation: navDown .8s ease;
+}
+
+@keyframes navDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated background */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #00e5ff;
+    filter: blur(120px);
+    opacity: .15;
+    border-radius: 50%;
+    animation: moveGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes moveGlow {
+    from {
+        transform: translate(-200px, -100px);
+    }
+
+    to {
+        transform: translate(200px, 100px);
+    }
+}
+
+/* Section reveal */
+section {
+    transition: transform .5s ease;
+}
+
+.card:hover,
+.project:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
 *{
     margin:0;
     padding:0;
@@ -208,6 +358,45 @@ footer{
 </style>
 </head>
 
+<script>
+const words = [
+    "Developer",
+    "Python Programmer",
+    "Java Developer",
+    "DevOps Enthusiast",
+    "Web Developer"
+];
+
+let i = 0;
+let j = 0;
+let deleting = false;
+
+function type() {
+    const element = document.getElementById("typing");
+    const word = words[i];
+
+    element.textContent = deleting
+        ? word.substring(0, j--)
+        : word.substring(0, j++);
+
+    if (!deleting && j > word.length) {
+        deleting = true;
+        setTimeout(type, 1200);
+        return;
+    }
+
+    if (deleting && j < 0) {
+        deleting = false;
+        i = (i + 1) % words.length;
+        j = 0;
+    }
+
+    setTimeout(type, deleting ? 60 : 100);
+}
+
+type();
+</script>
+
 <body>
 
 <nav>
@@ -226,7 +415,9 @@ footer{
 <section class="hero" id="home">
     <div>
         <h1>Hi, I'm <span>Akshay G</span></h1>
-        <h2>Software & App Development Student</h2>
+        <h2>
+            I'm a <span id="typing"></span>
+        </h2>
 
         <p>
             I build modern websites, applications and cloud-based solutions
